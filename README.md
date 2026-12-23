@@ -1,4 +1,4 @@
-# Multi-Loop Process Simulator
+# Multi-Loop Process Simulator: 3D Digital Twin & SCADA Trainer
 
 **A 4-station industrial process digital twin with fault and commissioning training tracks. Runs standalone or over standard Modbus TCP with Ignition 8.1 Perspective or any SCADA/HMI.**
 
