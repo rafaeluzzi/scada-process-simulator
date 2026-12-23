@@ -12,7 +12,11 @@ It is built for controls and SCADA training: operators can run the line, watch t
 
 ## Demo Video
 
-> **Placeholder.** The full walkthrough video will be linked here once the side-by-side recording of the Raspberry Pi 5 running the simulator next to an external SCADA laptop is added.
+[![Watch the Multi-Loop Process Simulator demo video: the Raspberry Pi 5 kiosk running the 3D plant next to Ignition 8.1 on a laptop](docs/images/demo-thumbnail.png)](https://github.com/rafaeluzzi/scada-process-simulator/releases/download/demo-v1/mlps-demo-1080p.mp4)
+
+▶ **[Watch the demo video (1080p, 1:52)](https://github.com/rafaeluzzi/scada-process-simulator/releases/download/demo-v1/mlps-demo-1080p.mp4)** · [Release page](https://github.com/rafaeluzzi/scada-process-simulator/releases/tag/demo-v1)
+
+The walkthrough covers the 3D plant, the ISA-101 operator screens, station faceplates, alarms and Training Mode, and ends with the Raspberry Pi 5 kiosk running the simulator side by side with Ignition 8.1 over Modbus TCP.
 
 ## What It Simulates
 
