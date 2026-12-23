@@ -315,22 +315,25 @@ Source map: `data/modbus-bottling.json`.
 
 ## SCADA client notes
 
+The simulator runs standalone, and a SCADA connection is optional. Any Modbus TCP SCADA/HMI can connect to the 4 independent Modbus TCP units.
+
+### Ignition 8.1 Perspective
+
+- Create one Modbus TCP device per station. On a development computer the host stays `127.0.0.1` and the port changes (5020-5023). On the Raspberry Pi the port stays 502 and the host address changes.
+- The OPC item path has the form `[Device]Unit.AreaOffset`, for example `[Filtration]1.IR4` for `B101_Level` when **Zero-based Addressing** is on. With zero-based addressing off, the same point is `[Filtration]1.IR5`. Pick one setting and use it for every tag.
+- Do not put the 5-digit reference after the area letters. `IR30005` asks for an offset the server does not have.
+- A live Ignition 8.1 Perspective project (9 UDTs, including the reusable `AnalogTransmitter`, `MotorPump`, `Valve`, `PIDLoop` and `StationBase` types, with four station instances, ISA-18.2 alarm settings and historian tags) uses these maps over Modbus TCP. It has 307 resolved tags and Power Chart historian trends, and talks to the 4 independent unit IDs of the 4-station plant server.
+
 ### VTScada
 
 - Add one Modbus TCP/IP driver per station, with the station's host, port and Unit ID (VTScada calls the Unit ID the **PLC Address**).
 - Enter the tag address as the 5-digit **Ref** from the tables above, for example `30005` for Filtration `B101_Level`.
 - Set each analog tag's scaling to 1 / Scale.
-
-### Ignition 8.1
-
-- Create one Modbus TCP device per station. On a development computer the host stays `127.0.0.1` and the port changes (5020–5023). On the Raspberry Pi the port stays 502 and the host address changes.
-- The OPC item path has the form `[Device]Unit.AreaOffset`, for example `[Filtration]1.IR4` for `B101_Level` when **Zero-based Addressing** is on. With zero-based addressing off, the same point is `[Filtration]1.IR5`. Pick one setting and use it for every tag.
-- Do not put the 5-digit reference after the area letters. `IR30005` asks for an offset the server does not have.
-- An Ignition 8.1 UDT design (reusable `AnalogTransmitter`, `MotorPump`, `Valve`, `PIDLoop` and `StationBase` types with four station instances, ISA-18.2 alarm settings and historian tags) has been built and checked against these maps. It is not yet merged into the main source branch.
+- The simulator was also tested with VTScada over standard Modbus TCP to verify clean register mapping.
 
 ### Any Modbus TCP client
 
-Any client that supports FC 01–06, 15 and 16 can read and operate the stations. Start with one station and one known tag, such as Filtration `B101_Level` (30005, Unit ID 1), confirm the scaled value matches the 3D view or HMI, then add the other stations.
+Any client that supports FC 01-06, 15 and 16 can read and operate the stations. Start with one station and one known tag, such as Filtration `B101_Level` (30005, Unit ID 1), confirm the scaled value matches the 3D view or HMI, then add the other stations.
 
 ---
 

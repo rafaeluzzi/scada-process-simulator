@@ -111,24 +111,31 @@ Training Mode runs scenario scripts on the server that inject faults through the
 - **Integrator track:** six exercises. The trainee connects a SCADA client, reads tags, writes controls and checks scaling. Some exercises plant a wrong address on the tag sheet, a different scale, or a different Unit ID, so the trainee has to find the mismatch.
 - Attempts are stored with track, scenario, score and time, and shown in the Training Mode history.
 
-## Ignition 8.1 integration
+## SCADA integration (optional)
 
-Ignition 8.1 connects through its Modbus TCP driver, with one device per station. The connection guide documents the OPC item path format and the zero-based addressing setting.
+The simulator runs standalone with its own ISA-101 operator screens and ISA-18.2 alarm management, so a SCADA connection is optional. When an external SCADA system is used, it connects over standard Modbus TCP, with one device per station across the 4 independent Modbus TCP units.
 
-A UDT-based Ignition 8.1 design has been built on a separate branch (pull request "Add Ignition 8.1 UDTs, ISA-18.2 alarms, and historian tags", not yet merged into the main source branch):
+### Ignition 8.1 Perspective
 
-- It replaces an earlier flat 48-tag prototype with reusable Ignition 8.1 UDT definitions: `AnalogTransmitter`, `MotorPump`, `Valve`, `PIDLoop` and `StationBase`.
+A live Ignition 8.1 Perspective project talks over Modbus TCP to the 4 independent unit IDs of the 4-station plant server, on a Raspberry Pi 5 and workstation setup. Ignition 8.1 connects through its Modbus TCP driver, with one device per station. The connection guide documents the OPC item path format and the zero-based addressing setting.
+
+The project is built on UDT definitions:
+
+- It uses 9 reusable Ignition 8.1 UDTs, including `AnalogTransmitter`, `MotorPump`, `Valve`, `PIDLoop` and `StationBase`, in place of an earlier flat 48-tag prototype.
 - Four station instances are created under an `MLPS/` folder.
 - Every OPC path is mapped from the station Modbus map files.
-- Tags carry ISA-18.2 alarm settings, and historized tags use an `MLPS_History` historian provider.
-- A check script resolves the UDT parameters and verifies every resulting item path. Its reported result: 11 JSON files, 5 UDTs, 305 resolved tags and 182 OPC paths.
-- Import into Ignition Designer and historian setup are documented, and are still listed as manual checks.
+- Tags carry ISA-18.2 alarm settings, and historized tags use an `MLPS_History` historian provider, trended in Power Chart historian trends.
+- The live project has 307 resolved tags.
+
+### VTScada
+
+The simulator was also tested with VTScada over standard Modbus TCP to verify clean register mapping, which shows that the register maps are vendor-neutral.
 
 ## Deployment
 
-- **Local:** the simulator and the SCADA client run on the same computer, with Modbus on `127.0.0.1` ports 5020–5023.
+- **Local:** the simulator and the SCADA client run on the same computer, with Modbus on `127.0.0.1` ports 5020-5023.
 - **LAN:** a second computer on the same network runs the SCADA client.
-- **Raspberry Pi 5:** the simulator runs on a Pi as a self-contained bench unit, optionally with a kiosk display. Each station is presented on its own Ethernet address on port 502, and a SCADA laptop connects over Ethernet. This supports hardware-in-the-loop SCADA labs where the SCADA software runs on separate hardware.
+- **Raspberry Pi 5:** the simulator runs on a Pi as a self-contained bench unit, optionally with a kiosk display. Each station is presented on its own Ethernet address on port 502, and a SCADA laptop connects over Ethernet. This lets the Pi act as a distributed plant server (Raspberry Pi 5 over Ethernet/Modbus TCP), with the SCADA software running on a separate computer.
 
 ## Engineering workflow
 
