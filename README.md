@@ -2,7 +2,7 @@
 
 **A 4-station industrial process digital twin with fault and commissioning training tracks. Runs standalone or over standard Modbus TCP with Ignition 8.1 Perspective or any SCADA/HMI.**
 
-By Rafael Cruz ([@rafaeluzzi](https://github.com/rafaeluzzi))
+By Rafael Cruz ([@rafaeluzzi](https://github.com/rafaeluzzi)) · [Live Case Study & 1080p Demo](https://rafaelcruz.dev/projects/mlps/) · [Portfolio](https://rafaelcruz.dev/) · [Modbus Register Map](docs/modbus-register-map.md)
 
 ![Full Plant 3D view of the Multi-Loop Process Simulator showing the Filtration, Mixing, Reactor and Bottling stations](docs/images/01-line-3d-overview.png)
 
@@ -14,7 +14,7 @@ It is built for controls and SCADA training: operators can run the line, watch t
 
 https://github.com/user-attachments/assets/16c3ae70-2e44-4c98-a6cc-af94e9427396
 
-The walkthrough covers the 3D plant, the ISA-101 operator screens, station faceplates, alarms and Training Mode, and ends with the Raspberry Pi 5 kiosk running the simulator side by side with Ignition 8.1 over Modbus TCP.
+The walkthrough opens with the 3D plant and the Raspberry Pi 5 kiosk running side by side with Ignition 8.1 Perspective over Modbus TCP, then covers the ISA-101 operator screens, station faceplates, alarms, and Training Mode.
 
 ## Training Tracks
 
