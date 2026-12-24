@@ -97,7 +97,7 @@ Register details: [docs/modbus-register-map.md](docs/modbus-register-map.md).
 
 ## Source Code & Evaluation Access
 
-> Public showcase and documentation repo. Full source code or a live walkthrough is available on request for hiring managers, controls teams, and academic lab pilots.
+> Public showcase and documentation repo. Full source code or a live walkthrough is available on request for controls teams, and academic lab pilots.
 
 To request access, contact Rafael Cruz on [LinkedIn](https://www.linkedin.com/in/rafaelcz222/) or on GitHub ([@rafaeluzzi](https://github.com/rafaeluzzi)).
 
